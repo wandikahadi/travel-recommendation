@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TravelBloom</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-plane"></i>
+            <h2>TravelBloom</h2>
+        </div>
+
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+
+        <!-- SEARCH -->
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Search destination or country"
+                onkeydown="handleEnter(event)">
+            <button onclick="searchPlaces()">
+                Search
+            </button>
+            <button onclick="clearResults()">
+                Clear
+            </button>
+        </div>
+    </nav>
+    <!-- HOME -->
+    <section class="home-page">
+        <!-- SOCIAL -->
+        <div class="social-icons">
+            <i class="fa-brands fa-twitter"></i>
+            <i class="fa-brands fa-facebook-f"></i>
+            <i class="fa-brands fa-instagram"></i>
+            <i class="fa-brands fa-youtube"></i>
+        </div>
+        <!-- HERO -->
+        <div class="hero-content">
+            <h1>
+                EXPLORE <br>
+                DREAM <br>
+                DESTINATION
+            </h1>
+            <p>
+                Discover beautiful beaches, temples,
+                and countries around the world.
+            </p>
+            <button class="book-btn">
+                BOOK NOW
+            </button>
+        </div>
+
+        <!-- FLOATING SEARCH RESULT -->
+        <div id="resultsPanel">
+            <div id="results"></div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
