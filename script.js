@@ -52,11 +52,23 @@ async function searchPlaces() {
                 country.name.toLowerCase().includes(keyword)
             ) {
 
-                // GET TIMEZONE FROM JSON
+                // TIMEZONE
 
-                const timezone = country.timezone;
+                let timezone = "UTC";
 
-                // GET CURRENT TIME
+                if (country.name === "Australia") {
+                    timezone = "Australia/Sydney";
+                }
+
+                else if (country.name === "Japan") {
+                    timezone = "Asia/Tokyo";
+                }
+
+                else if (country.name === "Brazil") {
+                    timezone = "America/Sao_Paulo";
+                }
+
+                // CURRENT TIME
 
                 const time =
                     new Date().toLocaleTimeString(
@@ -66,15 +78,13 @@ async function searchPlaces() {
                         }
                     );
 
-                // SHOW TIME BOX
-
                 results.innerHTML += `
-        <div class="time-box">
+          <div class="time-box">
             Current Local Time (${timezone}): ${time}
-        </div>
-    `;
+          </div>
+        `;
 
-                // SHOW CITIES
+                // CITIES
 
                 country.cities.forEach(city => {
 
